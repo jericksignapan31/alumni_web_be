@@ -1,9 +1,30 @@
 import { Injectable } from '@nestjs/common';
+import { ApiProperty } from '@nestjs/swagger';
 
-export interface HealthCheckResponse {
+export class HealthCheckResponse {
+  @ApiProperty({
+    description: 'Status of the API',
+    enum: ['ok', 'error'],
+    example: 'ok',
+  })
   status: 'ok' | 'error';
+
+  @ApiProperty({
+    description: 'Current timestamp',
+    example: '2025-12-13T12:00:00.000Z',
+  })
   timestamp: string;
+
+  @ApiProperty({
+    description: 'API version',
+    example: '0.0.1',
+  })
   version: string;
+
+  @ApiProperty({
+    description: 'Environment',
+    example: 'development',
+  })
   environment: string;
 }
 
