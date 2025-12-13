@@ -34,6 +34,8 @@ import { EmploymentTrackingModule } from './employment-tracking/employment-track
               __dirname + '/entities/user.entity{.ts,.js}',
               __dirname + '/entities/user-profile.entity{.ts,.js}',
               __dirname + '/entities/post.entity{.ts,.js}',
+              __dirname + '/entities/post-reaction.entity{.ts,.js}',
+              __dirname + '/entities/post-comment.entity{.ts,.js}',
               __dirname + '/entities/alumni-record.entity{.ts,.js}',
               __dirname + '/entities/document-record.entity{.ts,.js}',
               __dirname + '/entities/employment-tracking.entity{.ts,.js}',
