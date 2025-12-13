@@ -26,8 +26,6 @@ export class CampusController {
   constructor(private campusService: CampusService) {}
 
   @Post()
-  @UseGuards(JwtAuthGuard)
-  @ApiBearerAuth()
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({ summary: 'Create a new campus' })
   @ApiResponse({ status: 201, description: 'Campus created successfully' })
