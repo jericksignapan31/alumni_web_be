@@ -7,6 +7,10 @@ import { AuthModule } from './auth/auth.module';
 import { CampusModule } from './campus/campus.module';
 import { RoleModule } from './role/role.module';
 import { UserModule } from './user/user.module';
+import { PostModule } from './post/post.module';
+import { AlumniRecordModule } from './alumni-record/alumni-record.module';
+import { DocumentRecordModule } from './document-record/document-record.module';
+import { EmploymentTrackingModule } from './employment-tracking/employment-tracking.module';
 
 @Module({
   imports: [
@@ -36,6 +40,10 @@ import { UserModule } from './user/user.module';
               __dirname + '/entities/role.entity{.ts,.js}',
               __dirname + '/entities/user.entity{.ts,.js}',
               __dirname + '/entities/user-profile.entity{.ts,.js}',
+              __dirname + '/entities/post.entity{.ts,.js}',
+              __dirname + '/entities/alumni-record.entity{.ts,.js}',
+              __dirname + '/entities/document-record.entity{.ts,.js}',
+              __dirname + '/entities/employment-tracking.entity{.ts,.js}',
             ],
             synchronize: false,
             logging: false,
@@ -71,6 +79,10 @@ import { UserModule } from './user/user.module';
     CampusModule,
     RoleModule,
     UserModule,
+    PostModule,
+    AlumniRecordModule,
+    DocumentRecordModule,
+    EmploymentTrackingModule,
   ],
   controllers: [AppController],
   providers: [AppService],
