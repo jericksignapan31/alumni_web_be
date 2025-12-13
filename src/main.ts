@@ -49,9 +49,7 @@ async function bootstrap() {
   SwaggerModule.setup('api/docs', app, document);
 
   await app.listen(port, host, () => {
-    console.log(
-      `🚀 Alumni Web API is running on: http://${host}:${port}${apiPrefix}`,
-    );
+  
     console.log(`📝 Environment: ${process.env.NODE_ENV || 'development'}`);
     console.log(
       `📚 Swagger Docs available at: http://${host}:${port}/api/docs`,

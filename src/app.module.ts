@@ -24,13 +24,6 @@ import { EmploymentTrackingModule } from './employment-tracking/employment-track
         const databaseUrl = configService.get<string>('DATABASE_URL');
         const dbPassword = configService.get<string>('DB_PASSWORD');
 
-        console.log('🔧 TypeORM Config:', {
-          url: databaseUrl
-            ? databaseUrl.replace(/:[^@]*@/, ':***@')
-            : 'UNDEFINED',
-          password: dbPassword ? '***' : 'UNDEFINED',
-        });
-
         if (databaseUrl) {
           return {
             type: 'postgres' as any,
