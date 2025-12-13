@@ -47,6 +47,12 @@ export class UserProfile {
   @Column({ type: 'varchar', length: 255, nullable: true })
   photo_url: string;
 
+  @Column({ type: 'text', nullable: true })
+  profile_picture: string;
+
+  @Column({ type: 'text', nullable: true })
+  cover_photo: string;
+
   @CreateDateColumn()
   created_at: Date;
 

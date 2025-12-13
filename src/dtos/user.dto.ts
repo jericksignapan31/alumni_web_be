@@ -143,3 +143,68 @@ export class UpdateUserDto {
   @MaxLength(150)
   position?: string;
 }
+
+export class UpdateProfileDto {
+  @ApiProperty({
+    example: 'https://example.com/profile.jpg',
+    description: 'Profile picture URL or base64 image',
+    required: false,
+  })
+  @IsString()
+  @IsOptional()
+  profile_picture?: string;
+
+  @ApiProperty({
+    example: 'https://example.com/cover.jpg',
+    description: 'Cover photo URL or base64 image',
+    required: false,
+  })
+  @IsString()
+  @IsOptional()
+  cover_photo?: string;
+
+  @ApiProperty({
+    example: 'This is my bio',
+    description: 'User bio',
+    required: false,
+  })
+  @IsString()
+  @IsOptional()
+  bio?: string;
+
+  @ApiProperty({
+    example: 'John',
+    description: 'First name',
+    required: false,
+  })
+  @IsString()
+  @IsOptional()
+  first_name?: string;
+
+  @ApiProperty({
+    example: 'Doe',
+    description: 'Last name',
+    required: false,
+  })
+  @IsString()
+  @IsOptional()
+  last_name?: string;
+
+  @ApiProperty({
+    example: '+1234567890',
+    description: 'Phone number',
+    required: false,
+  })
+  @IsString()
+  @IsOptional()
+  phone_number?: string;
+
+  @ApiProperty({
+    example: '123 Main St, City',
+    description: 'Address',
+    required: false,
+  })
+  @IsString()
+  @IsOptional()
+  address?: string;
+}
