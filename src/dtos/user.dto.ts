@@ -51,7 +51,8 @@ export class RegisterUserDto {
 
   @ApiProperty({
     example: 'Password123!',
-    description: 'Password (min 8 chars, uppercase, lowercase, number, special char)',
+    description:
+      'Password (min 8 chars, uppercase, lowercase, number, special char)',
   })
   @IsString()
   @IsNotEmpty()
