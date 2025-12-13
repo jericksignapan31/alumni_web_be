@@ -50,7 +50,7 @@ export class CampusController {
 
   @Put(':id')
   @UseGuards(JwtAuthGuard)
-  @ApiBearerAuth()
+  @ApiBearerAuth('access-token')
   @ApiOperation({ summary: 'Update campus' })
   @ApiResponse({ status: 200, description: 'Campus updated successfully' })
   async update(
@@ -62,7 +62,7 @@ export class CampusController {
 
   @Delete(':id')
   @UseGuards(JwtAuthGuard)
-  @ApiBearerAuth()
+  @ApiBearerAuth('access-token')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Delete campus' })
   @ApiResponse({ status: 200, description: 'Campus deleted successfully' })

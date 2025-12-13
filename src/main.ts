@@ -35,6 +35,14 @@ async function bootstrap() {
     .setDescription('Alumni Web Platform Backend API')
     .setVersion('0.0.1')
     .addTag('health', 'Health Check endpoints')
+    .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+      },
+      'access-token',
+    )
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
