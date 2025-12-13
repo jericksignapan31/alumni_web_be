@@ -31,10 +31,14 @@ import { UserModule } from './user/user.module';
           return {
             type: 'postgres' as any,
             url: databaseUrl,
-            entities: [__dirname + '/../**/*.entity{.ts,.js}'],
-            synchronize:
-              configService.get<string>('NODE_ENV') === 'development',
-            logging: configService.get<string>('NODE_ENV') === 'development',
+            entities: [
+              __dirname + '/entities/campus.entity{.ts,.js}',
+              __dirname + '/entities/role.entity{.ts,.js}',
+              __dirname + '/entities/user.entity{.ts,.js}',
+              __dirname + '/entities/user-profile.entity{.ts,.js}',
+            ],
+            synchronize: false,
+            logging: false,
             ssl: {
               rejectUnauthorized: false,
             },
