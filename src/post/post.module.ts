@@ -5,9 +5,13 @@ import { PostReaction } from '../entities/post-reaction.entity';
 import { PostComment } from '../entities/post-comment.entity';
 import { PostService } from './post.service';
 import { PostController } from './post.controller';
+import { StorageModule } from '../storage/storage.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Post, PostReaction, PostComment])],
+  imports: [
+    TypeOrmModule.forFeature([Post, PostReaction, PostComment]),
+    StorageModule,
+  ],
   controllers: [PostController],
   providers: [PostService],
 })

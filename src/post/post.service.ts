@@ -14,6 +14,7 @@ import {
   UpdatePostCommentDto,
   CreatePostReactionDto,
 } from '../dtos/post-interaction.dto';
+import { StorageService } from '../storage/storage.service';
 
 @Injectable()
 export class PostService {
@@ -24,14 +25,26 @@ export class PostService {
     private reactionRepository: Repository<PostReaction>,
     @InjectRepository(PostComment)
     private commentRepository: Repository<PostComment>,
+    private storageService: StorageService,
   ) {}
 
-  async create(createPostDto: CreatePostDto): Promise<Post> {
+  async create(
+    createPostDto: CreatePostDto,
+    file?: Express.Multer.File,
+  ): Promise<Post> {
+    let uploadPath = createPostDto.upload_optional;
+
+    if (file) {
+      uploadPath = await this.storageService.uploadPostImage(file);
+    }
+
     const post = this.postRepository.create({
       ...createPostDto,
+      upload_optional: uploadPath,
       heart_count: 0,
       comment_count: 0,
     });
+
     return await this.postRepository.save(post);
   }
 
@@ -53,25 +66,60 @@ export class PostService {
     return post;
   }
 
-  async update(id: number, updatePostDto: UpdatePostDto): Promise<Post> {
-    const post = await this.findOne(id);
+  async update(
+    id: number,
+    updatePostDto: UpdatePostDto,
+    file?: Express.Multer.File,
+  ): Promise<Post> {
+    const post = await this.postRepository.findOne({
+      where: { post_id: id },
+    });
+
+    if (!post) {
+      throw new NotFoundException(`Post with ID ${id} not found`);
+    }
+
+    if (file) {
+      if (post.upload_optional) {
+        await this.storageService.deletePostImage(post.upload_optional);
+      }
+      updatePostDto.upload_optional =
+        await this.storageService.uploadPostImage(file);
+    }
+
     Object.assign(post, updatePostDto);
     return await this.postRepository.save(post);
   }
 
   async delete(id: number): Promise<{ message: string }> {
-    const post = await this.findOne(id);
+    const post = await this.postRepository.findOne({
+      where: { post_id: id },
+    });
+
+    if (!post) {
+      throw new NotFoundException(`Post with ID ${id} not found`);
+    }
+
+    if (post.upload_optional) {
+      await this.storageService.deletePostImage(post.upload_optional);
+    }
+
     await this.postRepository.delete(id);
     return { message: 'Post deleted successfully' };
   }
 
-  // Heart Reaction Methods
   async addReaction(
     postId: number,
     userId: number,
     reactionDto: CreatePostReactionDto,
   ): Promise<{ message: string; post: Post }> {
-    const post = await this.findOne(postId);
+    const post = await this.postRepository.findOne({
+      where: { post_id: postId },
+    });
+
+    if (!post) {
+      throw new NotFoundException(`Post with ID ${postId} not found`);
+    }
 
     const existingReaction = await this.reactionRepository.findOne({
       where: { post_id: postId, user_id: userId },
@@ -99,7 +147,13 @@ export class PostService {
     postId: number,
     userId: number,
   ): Promise<{ message: string; post: Post }> {
-    const post = await this.findOne(postId);
+    const post = await this.postRepository.findOne({
+      where: { post_id: postId },
+    });
+
+    if (!post) {
+      throw new NotFoundException(`Post with ID ${postId} not found`);
+    }
 
     const reaction = await this.reactionRepository.findOne({
       where: { post_id: postId, user_id: userId },
@@ -117,13 +171,18 @@ export class PostService {
     return { message: 'Reaction removed successfully', post: updatedPost };
   }
 
-  // Comment Methods
   async addComment(
     postId: number,
     authorId: number,
     commentDto: CreatePostCommentDto,
   ): Promise<{ message: string; post: Post }> {
-    const post = await this.findOne(postId);
+    const post = await this.postRepository.findOne({
+      where: { post_id: postId },
+    });
+
+    if (!post) {
+      throw new NotFoundException(`Post with ID ${postId} not found`);
+    }
 
     const comment = this.commentRepository.create({
       post_id: postId,
@@ -143,7 +202,13 @@ export class PostService {
     postId: number,
     commentId: number,
   ): Promise<{ message: string; post: Post }> {
-    const post = await this.findOne(postId);
+    const post = await this.postRepository.findOne({
+      where: { post_id: postId },
+    });
+
+    if (!post) {
+      throw new NotFoundException(`Post with ID ${postId} not found`);
+    }
 
     const comment = await this.commentRepository.findOne({
       where: { comment_id: commentId, post_id: postId },

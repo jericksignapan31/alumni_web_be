@@ -6,14 +6,17 @@ import {
   MaxLength,
 } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
 
 export class CreatePostDto {
   @ApiProperty({ example: 1, description: 'Campus ID' })
+  @Type(() => Number)
   @IsNumber()
   @IsNotEmpty()
   campus_id: number;
 
   @ApiProperty({ example: 1, description: 'Author (User) ID' })
+  @Type(() => Number)
   @IsNumber()
   @IsNotEmpty()
   author_id: number;
@@ -36,10 +39,14 @@ export class CreatePostDto {
   content: string;
 
   @ApiProperty({
-    example: '/uploads/post-image.jpg',
-    description: 'Optional upload path',
+    type: 'string',
+    format: 'binary',
+    description: 'Optional image file (jpg, jpeg, png, gif)',
     required: false,
   })
+  @IsOptional()
+  image?: any;
+
   @IsString()
   @IsOptional()
   @MaxLength(255)
