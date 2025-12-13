@@ -7,10 +7,14 @@ import {
   UseGuards,
   Get,
   Request,
+  NotFoundException,
 } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { AuthService } from './auth.service';
 import { RegisterUserDto, LoginUserDto } from '../dtos/user.dto';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
+import { User } from '../entities/user.entity';
 import {
   ApiTags,
   ApiOperation,
@@ -21,7 +25,11 @@ import {
 @ApiTags('Authentication')
 @Controller('auth')
 export class AuthController {
-  constructor(private authService: AuthService) {}
+  constructor(
+    private authService: AuthService,
+    @InjectRepository(User)
+    private userRepository: Repository<User>,
+  ) {}
 
   @Post('register')
   @HttpCode(HttpStatus.CREATED)
@@ -65,10 +73,47 @@ export class AuthController {
     status: 401,
     description: 'Unauthorized',
   })
+  @ApiResponse({
+    status: 404,
+    description: 'User not found',
+  })
   async getProfile(@Request() req) {
+    const user = await this.userRepository.findOne({
+      where: { user_id: req.user.user_id },
+      relations: ['role', 'campus', 'profile'],
+      select: {
+        user_id: true,
+        first_name: true,
+        last_name: true,
+        middle_name: true,
+        email: true,
+        position: true,
+        is_verified: true,
+        created_at: true,
+        updated_at: true,
+        role: { role_id: true, role_name: true },
+        campus: { campus_id: true, campus_name: true, location: true },
+        profile: {
+          profile_id: true,
+          birthday: true,
+          gender: true,
+          address: true,
+          phone_number: true,
+          employment_status: true,
+          company_name: true,
+          bio: true,
+          photo_url: true,
+        },
+      },
+    });
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
     return {
       message: 'Profile retrieved',
-      user: req.user,
+      user,
     };
   }
 }
