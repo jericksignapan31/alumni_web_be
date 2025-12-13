@@ -50,7 +50,14 @@ export class PostService {
 
   async findAll(): Promise<Post[]> {
     return await this.postRepository.find({
-      relations: ['campus', 'author', 'reactions', 'comments'],
+      relations: [
+        'campus',
+        'author',
+        'reactions',
+        'reactions.user',
+        'comments',
+        'comments.author',
+      ],
       order: { created_at: 'DESC' },
     });
   }
@@ -58,7 +65,14 @@ export class PostService {
   async findOne(id: number): Promise<Post> {
     const post = await this.postRepository.findOne({
       where: { post_id: id },
-      relations: ['campus', 'author', 'reactions', 'comments'],
+      relations: [
+        'campus',
+        'author',
+        'reactions',
+        'reactions.user',
+        'comments',
+        'comments.author',
+      ],
     });
     if (!post) {
       throw new NotFoundException(`Post with ID ${id} not found`);
@@ -112,7 +126,7 @@ export class PostService {
     postId: number,
     userId: number,
     reactionDto: CreatePostReactionDto,
-  ): Promise<{ message: string; post: Post }> {
+  ): Promise<{ message: string; reaction: any; post: Post }> {
     const post = await this.postRepository.findOne({
       where: { post_id: postId },
     });
@@ -133,14 +147,25 @@ export class PostService {
       post_id: postId,
       user_id: userId,
       reaction_type: reactionDto.reaction_type || 'heart',
+      is_active: true, // becomes true when endpoint is triggered
     });
 
-    await this.reactionRepository.save(reaction);
+    const savedReaction = await this.reactionRepository.save(reaction);
     post.heart_count += 1;
     await this.postRepository.save(post);
 
     const updatedPost = await this.findOne(postId);
-    return { message: 'Reaction added successfully', post: updatedPost };
+    return {
+      message: 'Reaction added successfully',
+      reaction: {
+        reaction_id: savedReaction.reaction_id,
+        user_id: savedReaction.user_id,
+        reaction_type: savedReaction.reaction_type,
+        is_active: savedReaction.is_active,
+        created_at: savedReaction.created_at,
+      },
+      post: updatedPost,
+    };
   }
 
   async removeReaction(

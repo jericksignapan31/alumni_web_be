@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS post_reaction (
     post_id INT NOT NULL,
     user_id INT NOT NULL,
     reaction_type VARCHAR(50) DEFAULT 'heart',
+    is_active BOOLEAN DEFAULT false,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (post_id) REFERENCES post (post_id) ON DELETE CASCADE,
     FOREIGN KEY (user_id) REFERENCES "user" (user_id) ON DELETE CASCADE,

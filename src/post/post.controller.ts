@@ -122,7 +122,23 @@ export class PostController {
   @ApiBearerAuth('access-token')
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({ summary: 'Add heart reaction to post' })
-  @ApiResponse({ status: 201, description: 'Reaction added successfully' })
+  @ApiResponse({
+    status: 201,
+    description: 'Reaction added successfully',
+    schema: {
+      example: {
+        message: 'Reaction added successfully',
+        reaction: {
+          reaction_id: 1,
+          user_id: 1,
+          reaction_type: 'heart',
+          is_active: true,
+          created_at: '2025-12-14T01:00:00.000Z',
+        },
+        post: { post_id: 1 },
+      },
+    },
+  })
   @ApiResponse({ status: 400, description: 'User already reacted' })
   @ApiResponse({ status: 404, description: 'Post not found' })
   @ApiResponse({ status: 401, description: 'Unauthorized' })

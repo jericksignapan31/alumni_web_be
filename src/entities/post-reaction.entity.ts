@@ -25,6 +25,9 @@ export class PostReaction {
   @Column({ type: 'varchar', length: 50, default: 'heart' })
   reaction_type: string; // heart, like, etc
 
+  @Column({ type: 'boolean', default: false })
+  is_active: boolean; // false by default, true when reaction is active
+
   @CreateDateColumn()
   created_at: Date;
 
